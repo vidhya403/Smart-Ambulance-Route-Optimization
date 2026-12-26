@@ -1,0 +1,4 @@
+trip,priority,scene,ambulance,hospital,to_scene_min,to_hospital_min,total_min,reroute_cost_min,status_trace
+1,CRITICAL,Peelamedu,AMB-2,Ganapathy Hosp,5.00,23.00,28.00,17.00,AVAILABLE > DISPATCHED > BUSY
+2,SERIOUS,Gandhipuram,AMB-1,Ganapathy Hosp,5.00,9.00,14.00,11.00,AVAILABLE > DISPATCHED > BUSY
+3,MINOR,Singanallur,AMB-3,Singanallur Hosp,22.00,3.00,25.00,22.50,AVAILABLE > DISPATCHED > BUSY

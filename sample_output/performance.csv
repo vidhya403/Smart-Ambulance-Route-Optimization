@@ -1,0 +1,6 @@
+V,E,dijkstra_us,bidirectional_us,bellman_ford_us,floyd_warshall_us,explored_dijkstra,explored_bidirectional,costs_match
+50,149,4.36,3.20,4.14,155.44,25.2,12.7,yes
+100,299,9.95,4.02,16.02,987.83,58.4,15.5,yes
+200,599,15.86,5.12,24.63,6025.44,79.7,18.8,yes
+400,1199,57.46,10.94,71.40,50319.98,251.1,37.0,yes
+800,2399,95.68,14.89,100.55,,407.3,48.0,yes

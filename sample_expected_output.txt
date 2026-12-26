@@ -1,0 +1,40 @@
+# Expected KEY results for:  ambulance sample_input.txt --demo
+# (timings in microseconds and the benchmark table vary from machine to machine; everything below must match exactly)
+
+=== Emergency #1 | CRITICAL | accident at Peelamedu | needs ICU ===
+  AMB-2  Hopes College   ETA   5.00 min   <-- selected
+  Peelamedu Hosp    ETA   3.00 min  beds  0  CARDIAC,ICU,TRAUMA  rejected: no free beds  (closest)
+  Singanallur Hosp  ETA  12.00 min  beds  6  CARDIAC,TRAUMA      rejected: no ICU
+  Ganapathy Hosp    ETA  23.00 min  beds  4  ICU,TRAUMA          <-- SELECTED
+Ambulance route (5.00 min): Hopes College -> Peelamedu
+Hospital route  (23.00 min): Peelamedu -> Saravanampatti -> Ganapathy -> Ganapathy Hosp
+Total time (ambulance -> scene -> hospital): 28.00 minutes
+Alternative route 2 (17.00 min): Hopes College -> Singanallur -> Peelamedu
+Alternative route 3 (21.00 min): Hopes College -> Singanallur -> Airport -> Peelamedu
+Dynamic rerouting: block Hopes College - Peelamedu -> new route 17.00 min (+12.00): Hopes College -> Singanallur -> Peelamedu
+=== Emergency #2 | SERIOUS | accident at Gandhipuram | needs TRAUMA ===
+  AMB-1  Saibaba Colony  ETA   5.00 min   <-- selected
+  RS Puram Hosp     ETA   9.00 min  beds  2  CARDIAC,ICU         rejected: no TRAUMA  (closest)
+  Ganapathy Hosp    ETA   9.00 min  beds  3  ICU,TRAUMA          <-- SELECTED
+  Peelamedu Hosp    ETA  18.50 min  beds  0  CARDIAC,ICU,TRAUMA  rejected: no free beds
+  Ukkadam Hosp      ETA  20.00 min  beds  3  ICU                 rejected: no TRAUMA
+Ambulance route (5.00 min): Saibaba Colony -> Gandhipuram
+Hospital route  (9.00 min): Gandhipuram -> Ganapathy -> Ganapathy Hosp
+Total time (ambulance -> scene -> hospital): 14.00 minutes
+Alternative route 2 (11.00 min): Saibaba Colony -> RS Puram -> Gandhipuram
+Alternative route 3 (13.00 min): Saibaba Colony -> Ganapathy -> Gandhipuram
+Dynamic rerouting: block Saibaba Colony - Gandhipuram -> new route 11.00 min (+6.00): Saibaba Colony -> RS Puram -> Gandhipuram
+=== Emergency #3 | MINOR | accident at Singanallur | needs NONE ===
+  AMB-3  Race Course     ETA  22.00 min   <-- selected
+  Singanallur Hosp  ETA   3.00 min  beds  6  CARDIAC,TRAUMA      <-- SELECTED  (closest)
+  Peelamedu Hosp    ETA  12.00 min  beds  0  CARDIAC,ICU,TRAUMA  rejected: no free beds
+Ambulance route (22.00 min): Race Course -> Ukkadam -> Podanur -> Singanallur Hosp -> Singanallur
+Hospital route  (3.00 min): Singanallur -> Singanallur Hosp
+Total time (ambulance -> scene -> hospital): 25.00 minutes
+Alternative route 2 (22.50 min): Race Course -> Town Hall -> Hopes College -> Singanallur
+Alternative route 3 (26.00 min): Race Course -> Ukkadam -> Ukkadam Hosp -> Podanur -> Singanallur Hosp -> Singanallur
+Dynamic rerouting: block Ukkadam - Podanur -> new route 22.50 min (+0.50): Race Course -> Town Hall -> Hopes College -> Singanallur
+Critical roads (Tarjan bridges):
+  Ganapathy - Ganapathy Hosp
+
+# All four algorithms must report identical costs per emergency, and the benchmark 'match' column must read 'yes' on every row.

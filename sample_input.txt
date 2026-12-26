@@ -1,0 +1,77 @@
+# Smart Ambulance Route Optimization - sample city (Coimbatore-style layout, SIMULATED data)
+# NODE id name x y           (x,y = position on the map, 900 x 660)
+NODE 0  Vadavalli        100 210
+NODE 1  Ganapathy        290 110
+NODE 2  Saravanampatti   620  80
+NODE 3  Gandhipuram      380 250
+NODE 4  Peelamedu        650 240
+NODE 5  RS_Puram         230 340
+NODE 6  Town_Hall        380 390
+NODE 7  Race_Course      300 470
+NODE 8  Ukkadam          400 540
+NODE 9  Singanallur      700 410
+NODE 10 Podanur          620 600
+NODE 11 Saibaba_Colony   200 225
+NODE 12 Airport          830 210
+NODE 13 Kuniyamuthur     170 560
+NODE 14 Hopes_College    530 320
+NODE 15 Peelamedu_Hosp   760 140
+NODE 16 RS_Puram_Hosp    110 400
+NODE 17 Singanallur_Hosp 830 500
+NODE 18 Ganapathy_Hosp   400  50
+NODE 19 Ukkadam_Hosp     520 625
+
+# ROAD u v minutes [LOW|MODERATE|HEAVY|BLOCKED]
+ROAD 0 11 6
+ROAD 0 5 9
+ROAD 11 1 7
+ROAD 11 3 5
+ROAD 11 5 5
+ROAD 1 3 6
+ROAD 1 2 12
+ROAD 1 18 3
+ROAD 2 4 8
+ROAD 2 12 11
+ROAD 3 5 6
+ROAD 3 6 5 HEAVY
+ROAD 3 14 7 MODERATE
+ROAD 5 16 3
+ROAD 5 6 5
+ROAD 5 7 6
+ROAD 6 7 4
+ROAD 6 8 6
+ROAD 6 14 7 MODERATE
+ROAD 14 4 5
+ROAD 14 9 8
+ROAD 4 15 3
+ROAD 4 12 6
+ROAD 4 9 9
+ROAD 12 9 7
+ROAD 12 15 5
+ROAD 9 17 3
+ROAD 9 10 9 MODERATE
+ROAD 10 17 6
+ROAD 8 10 8
+ROAD 8 19 3
+ROAD 7 8 5
+ROAD 7 13 8
+ROAD 13 8 7
+ROAD 0 16 8
+ROAD 10 19 9
+
+# HOSPITAL node beds facilities (ICU, TRAUMA, CARDIAC or NONE)
+HOSPITAL 15 0 ICU,TRAUMA,CARDIAC
+HOSPITAL 16 2 ICU,CARDIAC
+HOSPITAL 17 6 TRAUMA,CARDIAC
+HOSPITAL 18 4 ICU,TRAUMA
+HOSPITAL 19 3 ICU
+
+# AMBULANCE name node
+AMBULANCE AMB-1 11
+AMBULANCE AMB-2 14
+AMBULANCE AMB-3 7
+
+# EMERGENCY node priority need   (processed by priority, not by order)
+EMERGENCY 9  MINOR    NONE
+EMERGENCY 3  SERIOUS  TRAUMA
+EMERGENCY 4  CRITICAL ICU

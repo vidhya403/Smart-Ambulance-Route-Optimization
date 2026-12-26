@@ -1,0 +1,164 @@
+Loaded sample_input.txt: 20 junctions, 36 roads, 5 hospitals, 3 ambulances, 3 pending emergencies.
+
+--- DEMO MODE ---
+Junctions:
+   0  Vadavalli
+   1  Ganapathy
+   2  Saravanampatti
+   3  Gandhipuram
+   4  Peelamedu
+   5  RS Puram
+   6  Town Hall
+   7  Race Course
+   8  Ukkadam
+   9  Singanallur
+  10  Podanur
+  11  Saibaba Colony
+  12  Airport
+  13  Kuniyamuthur
+  14  Hopes College
+  15  Peelamedu Hosp
+  16  RS Puram Hosp
+  17  Singanallur Hosp
+  18  Ganapathy Hosp
+  19  Ukkadam Hosp
+
+Roads (id: from - to | base min | traffic | effective min):
+   0: Vadavalli        - Saibaba Colony   |  6.00 | LOW       | 6.00
+   1: Vadavalli        - RS Puram         |  9.00 | LOW       | 9.00
+   2: Saibaba Colony   - Ganapathy        |  7.00 | LOW       | 7.00
+   3: Saibaba Colony   - Gandhipuram      |  5.00 | LOW       | 5.00
+   4: Saibaba Colony   - RS Puram         |  5.00 | LOW       | 5.00
+   5: Ganapathy        - Gandhipuram      |  6.00 | LOW       | 6.00
+   6: Ganapathy        - Saravanampatti   | 12.00 | LOW       | 12.00
+   7: Ganapathy        - Ganapathy Hosp   |  3.00 | LOW       | 3.00
+   8: Saravanampatti   - Peelamedu        |  8.00 | LOW       | 8.00
+   9: Saravanampatti   - Airport          | 11.00 | LOW       | 11.00
+  10: Gandhipuram      - RS Puram         |  6.00 | LOW       | 6.00
+  11: Gandhipuram      - Town Hall        |  5.00 | HEAVY     | 12.50
+  12: Gandhipuram      - Hopes College    |  7.00 | MODERATE  | 10.50
+  13: RS Puram         - RS Puram Hosp    |  3.00 | LOW       | 3.00
+  14: RS Puram         - Town Hall        |  5.00 | LOW       | 5.00
+  15: RS Puram         - Race Course      |  6.00 | LOW       | 6.00
+  16: Town Hall        - Race Course      |  4.00 | LOW       | 4.00
+  17: Town Hall        - Ukkadam          |  6.00 | LOW       | 6.00
+  18: Town Hall        - Hopes College    |  7.00 | MODERATE  | 10.50
+  19: Hopes College    - Peelamedu        |  5.00 | LOW       | 5.00
+  20: Hopes College    - Singanallur      |  8.00 | LOW       | 8.00
+  21: Peelamedu        - Peelamedu Hosp   |  3.00 | LOW       | 3.00
+  22: Peelamedu        - Airport          |  6.00 | LOW       | 6.00
+  23: Peelamedu        - Singanallur      |  9.00 | LOW       | 9.00
+  24: Airport          - Singanallur      |  7.00 | LOW       | 7.00
+  25: Airport          - Peelamedu Hosp   |  5.00 | LOW       | 5.00
+  26: Singanallur      - Singanallur Hosp |  3.00 | LOW       | 3.00
+  27: Singanallur      - Podanur          |  9.00 | MODERATE  | 13.50
+  28: Podanur          - Singanallur Hosp |  6.00 | LOW       | 6.00
+  29: Ukkadam          - Podanur          |  8.00 | LOW       | 8.00
+  30: Ukkadam          - Ukkadam Hosp     |  3.00 | LOW       | 3.00
+  31: Race Course      - Ukkadam          |  5.00 | LOW       | 5.00
+  32: Race Course      - Kuniyamuthur     |  8.00 | LOW       | 8.00
+  33: Kuniyamuthur     - Ukkadam          |  7.00 | LOW       | 7.00
+  34: Vadavalli        - RS Puram Hosp    |  8.00 | LOW       | 8.00
+  35: Podanur          - Ukkadam Hosp     |  9.00 | LOW       | 9.00
+
+Hospitals:
+  Peelamedu Hosp     beds 0  facilities CARDIAC,ICU,TRAUMA
+  RS Puram Hosp      beds 2  facilities CARDIAC,ICU
+  Singanallur Hosp   beds 6  facilities CARDIAC,TRAUMA
+  Ganapathy Hosp     beds 4  facilities ICU,TRAUMA
+  Ukkadam Hosp       beds 3  facilities ICU
+Ambulances:
+  AMB-1 at Saibaba Colony [AVAILABLE]
+  AMB-2 at Hopes College [AVAILABLE]
+  AMB-3 at Race Course [AVAILABLE]
+
+Processing 3 emergencies by priority (heap)...
+
+=== Emergency #1 | CRITICAL | accident at Peelamedu | needs ICU ===
+Ambulance selection (multi-source Dijkstra):
+  AMB-2  Hopes College   ETA   5.00 min   <-- selected
+  AMB-3  Race Course     ETA  19.50 min
+  AMB-1  Saibaba Colony  ETA  20.50 min
+Hospital selection (fastest ELIGIBLE, not just closest):
+  Peelamedu Hosp    ETA   3.00 min  beds  0  CARDIAC,ICU,TRAUMA  rejected: no free beds  (closest)
+  Singanallur Hosp  ETA  12.00 min  beds  6  CARDIAC,TRAUMA      rejected: no ICU
+  Ganapathy Hosp    ETA  23.00 min  beds  4  ICU,TRAUMA          <-- SELECTED
+  RS Puram Hosp     ETA  23.50 min  beds  2  CARDIAC,ICU         eligible
+  Ukkadam Hosp      ETA  24.50 min  beds  3  ICU                 eligible
+Ambulance route (5.00 min): Hopes College -> Peelamedu
+Hospital route  (23.00 min): Peelamedu -> Saravanampatti -> Ganapathy -> Ganapathy Hosp
+Total time (ambulance -> scene -> hospital): 28.00 minutes
+Alternative route 2 (17.00 min): Hopes College -> Singanallur -> Peelamedu
+Alternative route 3 (21.00 min): Hopes College -> Singanallur -> Airport -> Peelamedu
+Dynamic rerouting: block Hopes College - Peelamedu -> new route 17.00 min (+12.00): Hopes College -> Singanallur -> Peelamedu
+Algorithm comparison (ambulance -> scene):
+  Algorithm                  Cost  Explored   EdgeChecks         Time  Complexity
+  Dijkstra (heap)            5.00         2            4       1.9 us  O((V+E) log V)
+  Bidirectional Dijkstra     5.00         1            4       4.3 us  O((V+E) log V), ~half the nodes
+  Bellman-Ford               5.00        20          288       2.1 us  O(V·E)
+  Floyd-Warshall             5.00        20         8000      46.7 us  O(V³)
+
+=== Emergency #2 | SERIOUS | accident at Gandhipuram | needs TRAUMA ===
+Ambulance selection (multi-source Dijkstra):
+  AMB-1  Saibaba Colony  ETA   5.00 min   <-- selected
+  AMB-3  Race Course     ETA  12.00 min
+Hospital selection (fastest ELIGIBLE, not just closest):
+  RS Puram Hosp     ETA   9.00 min  beds  2  CARDIAC,ICU         rejected: no TRAUMA  (closest)
+  Ganapathy Hosp    ETA   9.00 min  beds  3  ICU,TRAUMA          <-- SELECTED
+  Peelamedu Hosp    ETA  18.50 min  beds  0  CARDIAC,ICU,TRAUMA  rejected: no free beds
+  Ukkadam Hosp      ETA  20.00 min  beds  3  ICU                 rejected: no TRAUMA
+  Singanallur Hosp  ETA  21.50 min  beds  6  CARDIAC,TRAUMA      eligible
+Ambulance route (5.00 min): Saibaba Colony -> Gandhipuram
+Hospital route  (9.00 min): Gandhipuram -> Ganapathy -> Ganapathy Hosp
+Total time (ambulance -> scene -> hospital): 14.00 minutes
+Alternative route 2 (11.00 min): Saibaba Colony -> RS Puram -> Gandhipuram
+Alternative route 3 (13.00 min): Saibaba Colony -> Ganapathy -> Gandhipuram
+Dynamic rerouting: block Saibaba Colony - Gandhipuram -> new route 11.00 min (+6.00): Saibaba Colony -> RS Puram -> Gandhipuram
+Algorithm comparison (ambulance -> scene):
+  Algorithm                  Cost  Explored   EdgeChecks         Time  Complexity
+  Dijkstra (heap)            5.00         2            4       0.5 us  O((V+E) log V)
+  Bidirectional Dijkstra     5.00         1            4       0.9 us  O((V+E) log V), ~half the nodes
+  Bellman-Ford               5.00        20          144       1.0 us  O(V·E)
+  Floyd-Warshall             5.00        20         8000      11.5 us  O(V³)
+
+=== Emergency #3 | MINOR | accident at Singanallur | needs NONE ===
+Ambulance selection (multi-source Dijkstra):
+  AMB-3  Race Course     ETA  22.00 min   <-- selected
+Hospital selection (fastest ELIGIBLE, not just closest):
+  Singanallur Hosp  ETA   3.00 min  beds  6  CARDIAC,TRAUMA      <-- SELECTED  (closest)
+  Peelamedu Hosp    ETA  12.00 min  beds  0  CARDIAC,ICU,TRAUMA  rejected: no free beds
+  Ukkadam Hosp      ETA  18.00 min  beds  3  ICU                 eligible
+  RS Puram Hosp     ETA  26.50 min  beds  2  CARDIAC,ICU         eligible
+  Ganapathy Hosp    ETA  27.50 min  beds  2  ICU,TRAUMA          eligible
+Ambulance route (22.00 min): Race Course -> Ukkadam -> Podanur -> Singanallur Hosp -> Singanallur
+Hospital route  (3.00 min): Singanallur -> Singanallur Hosp
+Total time (ambulance -> scene -> hospital): 25.00 minutes
+Alternative route 2 (22.50 min): Race Course -> Town Hall -> Hopes College -> Singanallur
+Alternative route 3 (26.00 min): Race Course -> Ukkadam -> Ukkadam Hosp -> Podanur -> Singanallur Hosp -> Singanallur
+Dynamic rerouting: block Ukkadam - Podanur -> new route 22.50 min (+0.50): Race Course -> Town Hall -> Hopes College -> Singanallur
+Algorithm comparison (ambulance -> scene):
+  Algorithm                  Cost  Explored   EdgeChecks         Time  Complexity
+  Dijkstra (heap)           22.00        17           58       1.9 us  O((V+E) log V)
+  Bidirectional Dijkstra    22.00        13           50       2.6 us  O((V+E) log V), ~half the nodes
+  Bellman-Ford              22.00        20          360       1.8 us  O(V·E)
+  Floyd-Warshall            22.00        20         8000      11.7 us  O(V³)
+
+Critical roads (Tarjan bridges):
+  Ganapathy - Ganapathy Hosp
+
+Performance benchmark (random graphs, average of 10 queries):
+     V      E     Dijkstra    Bidirect.  BellmanFord  FloydWarsh.  Explored D/B  match
+    50    149       5.5 us       4.2 us       4.9 us     241.6 us      25/13     yes
+   100    299      24.8 us       7.9 us       9.3 us      1.69 ms      58/16     yes
+   200    599      19.0 us       6.1 us      18.9 us     11.01 ms      80/19     yes
+   400   1199      78.0 us      15.0 us      56.9 us     92.31 ms     251/37     yes
+   800   2399     129.2 us      21.0 us     147.4 us      skipped     407/48     yes
+
+Completing trips:
+  AMB-1: BUSY -> RETURNING -> AVAILABLE at Ganapathy Hosp
+  AMB-2: BUSY -> RETURNING -> AVAILABLE at Ganapathy Hosp
+  AMB-3: BUSY -> RETURNING -> AVAILABLE at Singanallur Hosp
+
+Written: dashboard.html, report.md, route_history.csv, performance.csv
+
+NOTE: educational simulation using input-file travel times. It does not use live GPS, traffic or hospital data.
